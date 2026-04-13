@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naga Srinivas — IT Support Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#04060f;--bg2:#070a17;--bg3:#0c1120;--bg4:#111827;
+  --c1:#00ffe0;--c2:#ff6b6b;--c3:#ffd93d;--c4:#a78bfa;--c5:#34d399;
+  --text:#f0f4ff;--muted:#7a8499;--faint:#2a3148;
+  --mono:'JetBrains Mono',monospace;--head:'Syne',sans-serif;--body:'Outfit',sans-serif;
+  --r:8px;--r2:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;cursor:none;}
+
+/* CUSTOM CURSOR */
+#cur{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--c1);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s;mix-blend-mode:difference;}
+#cur2{position:fixed;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(0,255,224,.35);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .2s,height .2s,border-color .2s;}
+
+/* NOISE */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:.018;pointer-events:none;z-index:1000;}
+
+/* GRID */
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,255,224,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,224,.025) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+
+canvas#bg{position:fixed;inset:0;z-index:1;pointer-events:none;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:1.1rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(4,6,15,.75);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,255,224,.07);}
+.logo{font-family:var(--mono);font-size:.78rem;color:var(--c1);letter-spacing:3px;}
+.logo span{color:var(--muted);}
+.navl{display:flex;gap:2.5rem;align-items:center;}
+.navl a{font-family:var(--mono);font-size:.67rem;color:var(--muted);text-decoration:none;letter-spacing:2px;text-transform:uppercase;transition:color .3s;position:relative;}
+.navl a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:1px;background:var(--c1);transition:width .3s;}
+.navl a:hover{color:var(--c1);}
+.navl a:hover::after{width:100%;}
+.nav-btn{font-family:var(--mono);font-size:.65rem;padding:.5rem 1.2rem;border:1px solid var(--c1);color:var(--c1);background:transparent;border-radius:3px;letter-spacing:1.5px;text-transform:uppercase;cursor:none;transition:all .3s;text-decoration:none;}
+.nav-btn:hover{background:var(--c1);color:#04060f;}
+
+/* WRAP */
+.wrap{position:relative;z-index:2;max-width:1140px;margin:0 auto;padding:0 2.5rem;}
+section{padding:7rem 0;}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:0;}
+.hero-inner{max-width:1140px;margin:0 auto;padding:0 2.5rem;width:100%;}
+.h-pre{font-family:var(--mono);font-size:.72rem;color:var(--c1);letter-spacing:4px;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;opacity:0;animation:fadeUp .8s .2s forwards;}
+.h-pre::before,.h-pre::after{content:'';width:50px;height:1px;background:var(--c1);}
+h1.hero-name{font-family:var(--head);font-size:clamp(3.5rem,9vw,8rem);font-weight:800;line-height:.95;letter-spacing:-3px;margin-bottom:1.5rem;opacity:0;animation:fadeUp .9s .35s forwards;}
+h1.hero-name .dim{color:rgba(240,244,255,.18);}
+h1.hero-name .glow{background:linear-gradient(135deg,var(--c1) 0%,var(--c4) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.h-pills{margin-bottom:2.5rem;opacity:0;animation:fadeUp .9s .5s forwards;}
+.pill{display:inline-block;padding:.3rem .9rem;border:1px solid rgba(0,255,224,.25);border-radius:20px;font-family:var(--mono);font-size:.68rem;color:var(--c1);margin-right:.5rem;margin-bottom:.4rem;}
+.h-desc{max-width:560px;font-size:1.05rem;color:var(--muted);line-height:1.8;margin-bottom:3rem;font-weight:300;opacity:0;animation:fadeUp .9s .65s forwards;}
+.h-btns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .9s .8s forwards;}
+.btn-glow{padding:.85rem 2.2rem;background:var(--c1);color:#04060f;font-family:var(--mono);font-size:.72rem;letter-spacing:2px;text-transform:uppercase;border:none;border-radius:4px;cursor:none;text-decoration:none;font-weight:600;transition:all .3s;}
+.btn-glow:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(0,255,224,.35);}
+.btn-ghost{padding:.85rem 2.2rem;background:transparent;color:var(--c1);border:1px solid rgba(0,255,224,.4);font-family:var(--mono);font-size:.72rem;letter-spacing:2px;text-transform:uppercase;border-radius:4px;cursor:none;text-decoration:none;transition:all .3s;}
+.btn-ghost:hover{background:rgba(0,255,224,.07);transform:translateY(-3px);}
+.hero-stats{display:flex;gap:3.5rem;margin-top:4rem;opacity:0;animation:fadeUp .9s 1s forwards;}
+.hstat-n{font-family:var(--head);font-size:3rem;font-weight:800;color:var(--c1);line-height:1;}
+.hstat-l{font-family:var(--mono);font-size:.6rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:.25rem;}
+.hero-shapes{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.hs{position:absolute;border:1px solid;border-radius:50%;animation:rotate linear infinite;}
+.hs1{width:400px;height:400px;right:-100px;top:10%;border-color:rgba(0,255,224,.06);animation-duration:30s;}
+.hs2{width:250px;height:250px;right:80px;top:20%;border-color:rgba(167,139,250,.09);animation-duration:20s;animation-direction:reverse;}
+.hs3{width:150px;height:150px;right:150px;top:30%;border-color:rgba(255,107,107,.07);animation-duration:15s;}
+.hero-scroll{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:.5;animation:bounce 2s infinite;}
+.hero-scroll span{font-family:var(--mono);font-size:.58rem;letter-spacing:2px;color:var(--muted);}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--c1),transparent);}
+
+/* SEC HEADERS */
+.sec-tag{font-family:var(--mono);font-size:.63rem;color:var(--c1);letter-spacing:4px;text-transform:uppercase;margin-bottom:.75rem;display:flex;align-items:center;gap:.75rem;}
+.sec-tag::before{content:'';width:30px;height:1px;background:var(--c1);}
+.sec-h{font-family:var(--head);font-size:clamp(2rem,5vw,3.5rem);font-weight:700;letter-spacing:-1px;margin-bottom:.75rem;}
+.sec-sub{color:var(--muted);font-size:.95rem;line-height:1.7;max-width:520px;font-weight:300;margin-bottom:3.5rem;}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;}
+.sk-card{background:rgba(11,16,30,.9);border:1px solid var(--faint);border-radius:var(--r2);padding:1.75rem;position:relative;overflow:hidden;transition:all .4s;}
+.sk-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 0% 0%,rgba(0,255,224,.06),transparent 50%);opacity:0;transition:opacity .4s;}
+.sk-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad,linear-gradient(90deg,var(--c1),var(--c4)));transform:scaleX(0);transform-origin:left;transition:transform .5s;}
+.sk-card:hover{border-color:rgba(0,255,224,.3);transform:translateY(-6px);box-shadow:0 25px 60px rgba(0,0,0,.5);}
+.sk-card:hover::before{opacity:1;}
+.sk-card:hover::after{transform:scaleX(1);}
+.sk-head{display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;}
+.sk-icon{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.sk-name{font-family:var(--head);font-size:1rem;font-weight:700;}
+.sk-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.stag{font-family:var(--mono);font-size:.62rem;padding:.28rem .65rem;border-radius:3px;border:1px solid;letter-spacing:.5px;}
+.g1{--grad:linear-gradient(90deg,var(--c1),var(--c4));}
+.g2{--grad:linear-gradient(90deg,var(--c4),var(--c2));}
+.g3{--grad:linear-gradient(90deg,var(--c1),var(--c5));}
+.g4{--grad:linear-gradient(90deg,var(--c3),var(--c2));}
+.g5{--grad:linear-gradient(90deg,var(--c5),var(--c1));}
+.g6{--grad:linear-gradient(90deg,var(--c2),var(--c4));}
+
+/* TOOLS */
+#tools{background:linear-gradient(180deg,var(--bg) 0%,var(--bg3) 50%,var(--bg) 100%);}
+.tools-showcase{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--faint);border-radius:var(--r2);overflow:hidden;margin-bottom:3rem;}
+.tshow{background:var(--bg4);padding:1.5rem 1rem;display:flex;flex-direction:column;align-items:center;gap:.6rem;transition:all .3s;cursor:none;text-align:center;}
+.tshow:hover{background:var(--bg3);}
+.tshow-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;}
+.tshow-name{font-family:var(--mono);font-size:.67rem;color:var(--text);letter-spacing:.5px;}
+.tshow-cat{font-size:.62rem;color:var(--muted);}
+.tools-cats{display:flex;flex-direction:column;gap:2.5rem;}
+.tcat-label{font-family:var(--mono);font-size:.63rem;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:1.1rem;padding-bottom:.65rem;border-bottom:1px solid var(--faint);}
+.tools-row{display:flex;flex-wrap:wrap;gap:.65rem;}
+.tool-chip{display:flex;align-items:center;gap:.6rem;padding:.5rem .95rem;background:var(--bg4);border:1px solid var(--faint);border-radius:6px;transition:all .3s;cursor:none;position:relative;overflow:hidden;}
+.tool-chip::before{content:'';position:absolute;inset:0;background:var(--tc-glow,rgba(0,255,224,.07));opacity:0;transition:opacity .3s;}
+.tool-chip:hover{border-color:var(--tc-color,var(--c1));transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.4);}
+.tool-chip:hover::before{opacity:1;}
+.tool-chip svg{width:18px;height:18px;flex-shrink:0;}
+.tool-chip span{font-family:var(--mono);font-size:.68rem;color:var(--text);letter-spacing:.5px;white-space:nowrap;}
+
+/* EXPERIENCE */
+.exp-wrap{display:grid;grid-template-columns:240px 1fr;gap:0;}
+.exp-tabs{display:flex;flex-direction:column;border-right:1px solid var(--faint);}
+.etab{padding:1rem 1.5rem;font-family:var(--mono);font-size:.7rem;color:var(--muted);letter-spacing:1px;cursor:none;transition:all .3s;border-left:2px solid transparent;line-height:1.5;}
+.etab:hover{color:var(--c1);background:rgba(0,255,224,.03);}
+.etab.active{color:var(--c1);border-left-color:var(--c1);background:rgba(0,255,224,.04);}
+.exp-panels{padding:0 2rem;}
+.epanel{display:none;animation:fadeUp .4s ease;}
+.epanel.active{display:block;}
+.ep-role{font-family:var(--head);font-size:1.5rem;font-weight:700;margin-bottom:.25rem;}
+.ep-co{color:var(--c1);font-size:.88rem;font-family:var(--mono);margin-bottom:.5rem;}
+.ep-date{font-family:var(--mono);font-size:.67rem;color:var(--muted);margin-bottom:1.75rem;padding:.3rem .8rem;border:1px solid var(--faint);border-radius:20px;display:inline-block;}
+.ep-list{list-style:none;display:flex;flex-direction:column;gap:.85rem;}
+.ep-list li{display:flex;align-items:flex-start;gap:.75rem;font-size:.9rem;color:rgba(240,244,255,.72);line-height:1.65;font-weight:300;}
+.ep-list li::before{content:'▸';color:var(--c1);flex-shrink:0;margin-top:.15rem;font-size:.72rem;}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem;}
+.pcard{background:var(--bg4);border:1px solid var(--faint);border-radius:var(--r2);padding:2rem;position:relative;overflow:hidden;transition:all .4s;}
+.pcard-glow{position:absolute;width:200px;height:200px;border-radius:50%;pointer-events:none;transition:left .15s,top .15s;opacity:0;filter:blur(60px);}
+.pcard:hover{border-color:rgba(0,255,224,.3);transform:translateY(-6px);box-shadow:0 30px 70px rgba(0,0,0,.6);}
+.pcard:hover .pcard-glow{opacity:1;}
+.pcard-num{font-family:var(--head);font-size:5rem;font-weight:800;color:rgba(0,255,224,.05);line-height:1;margin-bottom:.5rem;}
+.pcard h3{font-family:var(--head);font-size:1.15rem;font-weight:700;margin-bottom:.75rem;}
+.pcard p{font-size:.875rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem;font-weight:300;}
+.ptag{font-family:var(--mono);font-size:.6rem;padding:.25rem .6rem;border-radius:3px;border:1px solid rgba(0,255,224,.2);color:var(--c1);background:rgba(0,255,224,.05);display:inline-block;margin:.2rem;}
+
+/* EDUCATION */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+.edu-card{background:var(--bg4);border:1px solid var(--faint);border-radius:var(--r2);padding:1.5rem;transition:all .3s;}
+.edu-card:hover{border-color:rgba(167,139,250,.3);transform:translateY(-4px);}
+.edu-degree{font-family:var(--head);font-size:1rem;font-weight:700;margin-bottom:.35rem;}
+.edu-inst{font-size:.85rem;color:var(--muted);font-weight:300;}
+.edu-badge{display:inline-block;font-family:var(--mono);font-size:.6rem;padding:.25rem .65rem;border:1px solid rgba(52,211,153,.3);color:var(--c5);border-radius:3px;margin-bottom:.75rem;letter-spacing:1px;}
+.cert2{display:flex;align-items:center;gap:.65rem;padding:.7rem 1rem;background:var(--bg4);border:1px solid var(--faint);border-radius:6px;font-size:.8rem;color:var(--muted);transition:all .3s;margin-bottom:.6rem;}
+.cert2:hover{border-color:rgba(52,211,153,.3);color:var(--text);}
+.cdot{width:7px;height:7px;border-radius:50%;background:var(--c5);flex-shrink:0;box-shadow:0 0 8px var(--c5);}
+
+/* CONTACT */
+.cc{background:var(--bg4);border:1px solid var(--faint);border-radius:var(--r2);padding:1.5rem;transition:all .35s;text-decoration:none;display:block;cursor:none;position:relative;overflow:hidden;}
+.cc::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--c1);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.cc:hover{border-color:rgba(0,255,224,.3);transform:translateY(-4px);box-shadow:0 15px 40px rgba(0,0,0,.4);}
+.cc:hover::before{transform:scaleX(1);}
+.cc-icon{font-size:1.5rem;margin-bottom:.75rem;}
+.cc-lbl{font-family:var(--mono);font-size:.6rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:.35rem;}
+.cc-val{font-size:.88rem;color:var(--text);}
+
+/* FOOTER */
+footer{border-top:1px solid var(--faint);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;}
+.ft{font-family:var(--mono);font-size:.63rem;color:var(--muted);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+.rv.vis{opacity:1;transform:translateY(0);}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:rgba(0,255,224,.25);border-radius:10px}
+
+@media(max-width:768px){
+  nav{padding:1rem 1.25rem}.navl a:not(.nav-btn){display:none}
+  .hero-inner,.wrap{padding:0 1.25rem}
+  h1.hero-name{letter-spacing:-2px}
+  .hero-stats{gap:1.5rem}
+  .exp-wrap{grid-template-columns:1fr}.exp-tabs{flex-direction:row;border-right:none;border-bottom:1px solid var(--faint);overflow-x:auto}
+  .etab{text-align:left;border-left:none;border-bottom:2px solid transparent;white-space:nowrap}
+  .etab.active{border-bottom-color:var(--c1);border-left:none}
+  .exp-panels{padding:1rem 0}
+  .edu-grid{grid-template-columns:1fr}
+  .tools-showcase{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur2"></div>
+<canvas id="bg"></canvas>
+
+<nav>
+  <div class="logo">NS<span> // </span>Portfolio</div>
+  <div class="navl">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#tools">Tools</a>
+    <a href="#experience">Work</a>
+    <a href="#projects">Lab</a>
+    <a href="#contact" class="nav-btn">Hire Me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-shapes">
+    <div class="hs hs1"></div><div class="hs hs2"></div><div class="hs hs3"></div>
+  </div>
+  <div class="hero-inner" id="about">
+    <p class="h-pre">Available for Opportunities</p>
+    <h1 class="hero-name">
+      <span class="dim">NAGA</span><br>
+      <span class="glow">SRINIVAS</span>
+    </h1>
+    <div class="h-pills">
+      <span class="pill">Microsoft Entra ID</span>
+      <span class="pill">Intune</span>
+      <span class="pill">Networking</span>
+      <span class="pill">Proxmox</span>
+      <span class="pill">Hyderabad, IN</span>
+    </div>
+    <p class="h-desc">Results-driven IT Support Engineer securing identities, hardening endpoints, and keeping infrastructure resilient — from cloud IAM to physical firewall configs and home lab experimentation.</p>
+    <div class="h-btns">
+      <a href="#experience" class="btn-glow">View Experience →</a>
+      <a href="mailto:srinivasrock13@gmail.com" class="btn-ghost">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n" data-target="2">0</div><div class="hstat-l">Years Experience</div></div>
+      <div class="hstat"><div class="hstat-n" data-target="6">0</div><div class="hstat-l">Skill Domains</div></div>
+      <div class="hstat"><div class="hstat-n" data-target="15">0</div><div class="hstat-l">Tools Used</div></div>
+      <div class="hstat"><div class="hstat-n" data-target="5">0</div><div class="hstat-l">Certifications</div></div>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>SCROLL</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-tag rv">Expertise</div>
+    <h2 class="sec-h rv">Core Skills</h2>
+    <p class="sec-sub rv">From identity management to infrastructure monitoring — a full-stack IT skill set built through real-world production use and hands-on lab work.</p>
+    <div class="skills-grid">
+      <div class="sk-card g1 rv">
+        <div class="sk-head"><div class="sk-icon" style="background:rgba(0,255,224,.1);border:1px solid rgba(0,255,224,.2)">🆔</div><div class="sk-name">Identity & Access Management</div></div>
+        <div class="sk-tags">
+          <span class="stag" style="border-color:rgba(0,255,224,.3);color:var(--c1);background:rgba(0,255,224,.06)">Microsoft Entra ID</span>
+          <span class="stag" style="border-color:rgba(0,255,224,.3);color:var(--c1);background:rgba(0,255,224,.06)">Azure AD</span>
+          <span class="stag" style="border-color:rgba(0,255,224,.3);color:var(--c1);background:rgba(0,255,224,.06)">RBAC</span>
+          <span class="stag" style="border-color:rgba(0,255,224,.3);color:var(--c1);background:rgba(0,255,224,.06)">User/Group Mgmt</span>
+          <span class="stag" style="border-color:rgba(0,255,224,.3);color:var(--c1);background:rgba(0,255,224,.06)">Group-based Access</span>
+          <span class="stag" style="border-color:rgba(0,255,224,.3);color:var(--c1);background:rgba(0,255,224,.06)">Active Directory</span>
+        </div>
+      </div>
+      <div class="sk-card g2 rv d1">
+        <div class="sk-head"><div class="sk-icon" style="background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.2)">🛡️</div><div class="sk-name">Endpoint Security</div></div>
+        <div class="sk-tags">
+          <span class="stag" style="border-color:rgba(167,139,250,.3);color:#a78bfa;background:rgba(167,139,250,.06)">Microsoft Intune</span>
+          <span class="stag" style="border-color:rgba(167,139,250,.3);color:#a78bfa;background:rgba(167,139,250,.06)">Windows 10/11</span>
+          <span class="stag" style="border-color:rgba(167,139,250,.3);color:#a78bfa;background:rgba(167,139,250,.06)">Security Baselines</span>
+          <span class="stag" style="border-color:rgba(167,139,250,.3);color:#a78bfa;background:rgba(167,139,250,.06)">Config Profiles</span>
+          <span class="stag" style="border-color:rgba(167,139,250,.3);color:#a78bfa;background:rgba(167,139,250,.06)">Device Compliance</span>
+        </div>
+      </div>
+      <div class="sk-card g3 rv d2">
+        <div class="sk-head"><div class="sk-icon" style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.2)">🌐</div><div class="sk-name">Networking & Security</div></div>
+        <div class="sk-tags">
+          <span class="stag" style="border-color:rgba(52,211,153,.3);color:#34d399;background:rgba(52,211,153,.06)">Sophos Firewall</span>
+          <span class="stag" style="border-color:rgba(52,211,153,.3);color:#34d399;background:rgba(52,211,153,.06)">VLAN & Inter-VLAN</span>
+          <span class="stag" style="border-color:rgba(52,211,153,.3);color:#34d399;background:rgba(52,211,153,.06)">VPN / SSL-VPN</span>
+          <span class="stag" style="border-color:rgba(52,211,153,.3);color:#34d399;background:rgba(52,211,153,.06)">NAT / ACL</span>
+          <span class="stag" style="border-color:rgba(52,211,153,.3);color:#34d399;background:rgba(52,211,153,.06)">Cloudflare Tunnel</span>
+          <span class="stag" style="border-color:rgba(52,211,153,.3);color:#34d399;background:rgba(52,211,153,.06)">Zero Trust</span>
+        </div>
+      </div>
+      <div class="sk-card g4 rv">
+        <div class="sk-head"><div class="sk-icon" style="background:rgba(255,217,61,.1);border:1px solid rgba(255,217,61,.2)">💻</div><div class="sk-name">Virtualization & Systems</div></div>
+        <div class="sk-tags">
+          <span class="stag" style="border-color:rgba(255,217,61,.3);color:#ffd93d;background:rgba(255,217,61,.06)">Proxmox VE</span>
+          <span class="stag" style="border-color:rgba(255,217,61,.3);color:#ffd93d;background:rgba(255,217,61,.06)">Windows Server</span>
+          <span class="stag" style="border-color:rgba(255,217,61,.3);color:#ffd93d;background:rgba(255,217,61,.06)">Ubuntu Server</span>
+          <span class="stag" style="border-color:rgba(255,217,61,.3);color:#ffd93d;background:rgba(255,217,61,.06)">VM Management</span>
+          <span class="stag" style="border-color:rgba(255,217,61,.3);color:#ffd93d;background:rgba(255,217,61,.06)">System Hardening</span>
+        </div>
+      </div>
+      <div class="sk-card g5 rv d1">
+        <div class="sk-head"><div class="sk-icon" style="background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.2)">📊</div><div class="sk-name">Monitoring & DevOps</div></div>
+        <div class="sk-tags">
+          <span class="stag" style="border-color:rgba(52,211,153,.3);color:#34d399;background:rgba(52,211,153,.06)">Zabbix</span>
+          <span class="stag" style="border-color:rgba(52,211,153,.3);color:#34d399;background:rgba(52,211,153,.06)">Grafana</span>
+          <span class="stag" style="border-color:rgba(52,211,153,.3);color:#34d399;background:rgba(52,211,153,.06)">Docker</span>
+          <span class="stag" style="border-color:rgba(52,211,153,.3);color:#34d399;background:rgba(52,211,153,.06)">SNMP</span>
+          <span class="stag" style="border-color:rgba(52,211,153,.3);color:#34d399;background:rgba(52,211,153,.06)">Dashboards & Alerts</span>
+        </div>
+      </div>
+      <div class="sk-card g6 rv d2">
+        <div class="sk-head"><div class="sk-icon" style="background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.2)">🔧</div><div class="sk-name">IT Operations</div></div>
+        <div class="sk-tags">
+          <span class="stag" style="border-color:rgba(255,107,107,.3);color:#ff6b6b;background:rgba(255,107,107,.06)">L1/L2 Support</span>
+          <span class="stag" style="border-color:rgba(255,107,107,.3);color:#ff6b6b;background:rgba(255,107,107,.06)">Asset Management</span>
+          <span class="stag" style="border-color:rgba(255,107,107,.3);color:#ff6b6b;background:rgba(255,107,107,.06)">Biometric Systems</span>
+          <span class="stag" style="border-color:rgba(255,107,107,.3);color:#ff6b6b;background:rgba(255,107,107,.06)">OS Deployment</span>
+          <span class="stag" style="border-color:rgba(255,107,107,.3);color:#ff6b6b;background:rgba(255,107,107,.06)">Troubleshooting</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS & TECHNOLOGIES -->
+<section id="tools">
+  <div class="wrap">
+    <div class="sec-tag rv">Arsenal</div>
+    <h2 class="sec-h rv">Tools & Technologies</h2>
+    <p class="sec-sub rv">Every platform, software, and protocol I work with — tested in production and validated in the home lab.</p>
+
+    <div class="tools-showcase rv">
+      <div class="tshow">
+        <div class="tshow-icon" style="background:rgba(0,114,208,.15);border:1px solid rgba(0,114,208,.25)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#0078d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="tshow-name">Entra ID</div><div class="tshow-cat">Identity</div>
+      </div>
+      <div class="tshow">
+        <div class="tshow-icon" style="background:rgba(0,189,242,.15);border:1px solid rgba(0,189,242,.25)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="#00bdf2" stroke-width="2"/><path d="M9 12l2 2 4-4" stroke="#00bdf2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="tshow-name">Intune</div><div class="tshow-cat">Endpoint Mgmt</div>
+      </div>
+      <div class="tshow">
+        <div class="tshow-icon" style="background:rgba(0,151,201,.15);border:1px solid rgba(0,151,201,.25)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z" stroke="#0097c9" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#0097c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="tshow-name">Sophos</div><div class="tshow-cat">Firewall</div>
+      </div>
+      <div class="tshow">
+        <div class="tshow-icon" style="background:rgba(226,86,0,.15);border:1px solid rgba(226,86,0,.25)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="2" stroke="#e25600" stroke-width="2"/><circle cx="7" cy="12" r="2" fill="#e25600"/><path d="M11 12h6M13 9l3 3-3 3" stroke="#e25600" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="tshow-name">Proxmox VE</div><div class="tshow-cat">Virtualization</div>
+      </div>
+      <div class="tshow">
+        <div class="tshow-icon" style="background:rgba(210,0,0,.15);border:1px solid rgba(210,0,0,.25)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><polyline points="3,17 7,9 11,13 15,5 21,17" stroke="#d20000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="9" r="1.5" fill="#d20000"/><circle cx="15" cy="5" r="1.5" fill="#d20000"/></svg>
+        </div>
+        <div class="tshow-name">Zabbix</div><div class="tshow-cat">Monitoring</div>
+      </div>
+      <div class="tshow">
+        <div class="tshow-icon" style="background:rgba(242,132,60,.15);border:1px solid rgba(242,132,60,.25)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="#f2843c" stroke-width="2"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="#f2843c" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="tshow-name">Grafana</div><div class="tshow-cat">Visualization</div>
+      </div>
+      <div class="tshow">
+        <div class="tshow-icon" style="background:rgba(36,150,237,.15);border:1px solid rgba(36,150,237,.25)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="10" width="4" height="4" rx="1" stroke="#2496ed" stroke-width="1.8"/><rect x="8" y="10" width="4" height="4" rx="1" stroke="#2496ed" stroke-width="1.8"/><rect x="13" y="10" width="4" height="4" rx="1" stroke="#2496ed" stroke-width="1.8"/><rect x="8" y="5" width="4" height="4" rx="1" stroke="#2496ed" stroke-width="1.8"/><path d="M3.5 14.5C2 17 4 20 8 20h9a4 4 0 003-6.5" stroke="#2496ed" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="tshow-name">Docker</div><div class="tshow-cat">Containers</div>
+      </div>
+      <div class="tshow">
+        <div class="tshow-icon" style="background:rgba(247,148,51,.15);border:1px solid rgba(247,148,51,.25)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M3 16c0-3.3 2.7-6 6-6 .7 0 1.3.1 1.9.3C11.5 8 13.6 6.5 16 6.5c3 0 5.5 2.5 5.5 5.5 0 .3 0 .5-.1.8A2.5 2.5 0 0118 17H5.5A2.5 2.5 0 013 14.5V16z" stroke="#f79433" stroke-width="2" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="tshow-name">Cloudflare</div><div class="tshow-cat">Zero Trust</div>
+      </div>
+    </div>
+
+    <div class="tools-cats">
+      <div class="rv">
+        <div class="tcat-label">☁️  Cloud & Identity</div>
+        <div class="tools-row">
+          <div class="tool-chip" style="--tc-color:#0078d4;--tc-glow:rgba(0,120,212,.1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#0078d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Microsoft Entra ID</span></div>
+          <div class="tool-chip" style="--tc-color:#00bdf2;--tc-glow:rgba(0,189,242,.1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="#00bdf2" stroke-width="2"/><path d="M9 12l2 2 4-4" stroke="#00bdf2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Microsoft Intune</span></div>
+          <div class="tool-chip" style="--tc-color:#0078d4;--tc-glow:rgba(0,120,212,.1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 3l8.5 1.2V12H3V3z" fill="#0078d4"/><path d="M21 3l-8.5 1.2V12H21V3z" fill="#0078d4" opacity=".7"/><path d="M3 13h8.5v7.8L3 21V13z" fill="#0078d4" opacity=".7"/><path d="M21 13h-8.5v7.8L21 21V13z" fill="#0078d4" opacity=".5"/></svg><span>Azure AD</span></div>
+          <div class="tool-chip" style="--tc-color:#0078d4;--tc-glow:rgba(0,120,212,.1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="5" r="3" stroke="#0078d4" stroke-width="2"/><circle cx="5" cy="17" r="3" stroke="#0078d4" stroke-width="2"/><circle cx="19" cy="17" r="3" stroke="#0078d4" stroke-width="2"/><path d="M10 7.5L6 14M14 7.5L18 14" stroke="#0078d4" stroke-width="1.5" stroke-linecap="round"/></svg><span>Active Directory</span></div>
+          <div class="tool-chip" style="--tc-color:#f79433;--tc-glow:rgba(247,148,51,.1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 16c0-3.3 2.7-6 6-6 .7 0 1.3.1 1.9.3C11.5 8 13.6 6.5 16 6.5c3 0 5.5 2.5 5.5 5.5A2.5 2.5 0 0118 17H5.5A2.5 2.5 0 013 14.5V16z" stroke="#f79433" stroke-width="2"/></svg><span>Cloudflare Tunnel</span></div>
+        </div>
+      </div>
+      <div class="rv d1">
+        <div class="tcat-label">🔒  Networking & Firewall</div>
+        <div class="tools-row">
+          <div class="tool-chip" style="--tc-color:#0097c9;--tc-glow:rgba(0,151,201,.1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2z" stroke="#0097c9" stroke-width="2"/></svg><span>Sophos Firewall</span></div>
+          <div class="tool-chip" style="--tc-color:#34d399;--tc-glow:rgba(52,211,153,.1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="8" width="20" height="8" rx="2" stroke="#34d399" stroke-width="2"/><path d="M6 12h.01M10 12h.01" stroke="#34d399" stroke-width="2" stroke-linecap="round"/></svg><span>VLAN Configuration</span></div>
+          <div class="tool-chip" style="--tc-color:#00ffe0;--tc-glow:rgba(0,255,224,.08)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#00ffe0" stroke-width="2"/><path d="M12 8v4l2 2" stroke="#00ffe0" stroke-width="2" stroke-linecap="round"/></svg><span>VPN / SSL-VPN</span></div>
+          <div class="tool-chip" style="--tc-color:#ffd93d;--tc-glow:rgba(255,217,61,.1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="#ffd93d" stroke-width="2"/><path d="M9 22V12h6v10" stroke="#ffd93d" stroke-width="2"/></svg><span>NAT / Routing</span></div>
+          <div class="tool-chip" style="--tc-color:#ff6b6b;--tc-glow:rgba(255,107,107,.1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#ff6b6b" stroke-width="2"/><path d="M9 3v18M15 9H9M15 15H9" stroke="#ff6b6b" stroke-width="2" stroke-linecap="round"/></svg><span>ACL Rules</span></div>
+          <div class="tool-chip" style="--tc-color:#a78bfa;--tc-glow:rgba(167,139,250,.1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="#a78bfa" stroke-width="2"/><path d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round"/></svg><span>Inter-VLAN Routing</span></div>
+        </div>
+      </div>
+      <div class="rv d2">
+        <div class="tcat-label">🖥️  Virtualization & OS</div>
+        <div class="tools-row">
+          <div class="tool-chip" style="--tc-color:#e25600;--tc-glow:rgba(226,86,0,.1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="2" stroke="#e25600" stroke-width="2"/><circle cx="7" cy="12" r="2" fill="#e25600"/><path d="M11 12h6M13 9l3 3-3 3" stroke="#e25600" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Proxmox VE</span></div>
+          <div class="tool-chip" style="--tc-color:#0078d4;--tc-glow:rgba(0,120,212,.1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 3l8.5 1.2V12H3V3z" fill="#0078d4"/><path d="M21 3l-8.5 1.2V12H21V3z" fill="#0078d4" opacity=".8"/><path d="M3 13h8.5v7.8L3 21V13z" fill="#0078d4" opacity=".8"/><path d="M21 13h-8.5v7.8L21 21V13z" fill="#0078d4" opacity=".6"/></svg><span>Windows Server</span></div>
+          <div class="tool-chip" style="--tc-color:#e95420;--tc-glow:rgba(233,84,32,.1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#e95420" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#e95420"/><circle cx="5" cy="12" r="1.8" fill="#e95420"/><circle cx="18" cy="5.5" r="1.8" fill="#e95420"/><circle cx="18" cy="18.5" r="1.8" fill="#e95420"/></svg><span>Ubuntu Server</span></div>
+          <div class="tool-chip" style="--tc-color:#0078d4;--tc-glow:rgba(0,120,212,.1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" stroke="#0078d4" stroke-width="2"/><path d="M8 21h8M12 17v4" stroke="#0078d4" stroke-width="2" stroke-linecap="round"/></svg><span>Windows 10/11</span></div>
+        </div>
+      </div>
+      <div class="rv d3">
+        <div class="tcat-label">📈  Monitoring & DevOps</div>
+        <div class="tools-row">
+          <div class="tool-chip" style="--tc-color:#d20000;--tc-glow:rgba(210,0,0,.1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><polyline points="3,17 7,9 11,13 15,5 21,17" stroke="#d20000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zabbix</span></div>
+          <div class="tool-chip" style="--tc-color:#f2843c;--tc-glow:rgba(242,132,60,.1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="#f2843c" stroke-width="2"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="#f2843c" stroke-width="1.5" stroke-linecap="round"/></svg><span>Grafana</span></div>
+          <div class="tool-chip" style="--tc-color:#2496ed;--tc-glow:rgba(36,150,237,.1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="10" width="4" height="4" rx="1" stroke="#2496ed" stroke-width="1.8"/><rect x="8" y="10" width="4" height="4" rx="1" stroke="#2496ed" stroke-width="1.8"/><rect x="13" y="10" width="4" height="4" rx="1" stroke="#2496ed" stroke-width="1.8"/><rect x="8" y="5" width="4" height="4" rx="1" stroke="#2496ed" stroke-width="1.8"/></svg><span>Docker</span></div>
+          <div class="tool-chip" style="--tc-color:#34d399;--tc-glow:rgba(52,211,153,.08)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SNMP</span></div>
+          <div class="tool-chip" style="--tc-color:#f2843c;--tc-glow:rgba(242,132,60,.08)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 20V10M12 20V4M6 20v-6" stroke="#f2843c" stroke-width="2" stroke-linecap="round"/></svg><span>Infrastructure Alerts</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-tag rv">Career</div>
+    <h2 class="sec-h rv">Work Experience</h2>
+    <div class="exp-wrap rv">
+      <div class="exp-tabs">
+        <div class="etab active" data-panel="p1">360DigiTMG<br><span style="font-size:.58rem;color:#3a4460;display:block;margin-top:.2rem">2024 – Present</span></div>
+        <div class="etab" data-panel="p2">Switching AVO<br><span style="font-size:.58rem;color:#3a4460;display:block;margin-top:.2rem">2018 – 2020</span></div>
+      </div>
+      <div class="exp-panels">
+        <div class="epanel active" id="p1">
+          <div class="ep-role">IT Support Engineer</div>
+          <div class="ep-co">360DigiTMG – Hyderabad</div>
+          <div class="ep-date">May 2024 – Present</div>
+          <ul class="ep-list">
+            <li>Created and managed users, department-based groups, and access structures in Microsoft Entra ID for a multi-department organization</li>
+            <li>Designed and implemented group-based RBAC for HR, Finance, IT, Sales, Managers, and Employees with precise permission scopes</li>
+            <li>Applied Windows 10/11 security baseline policies using Microsoft Intune — enforced device compliance and configuration profiles enterprise-wide</li>
+            <li>Strategically excluded IT Admin groups from standard restrictions to maintain privileged access without security gaps</li>
+            <li>Deployed and maintained Zabbix monitoring on physical servers, VMs, and network devices — significantly reducing unplanned downtime</li>
+            <li>Configured Sophos Firewall rules, VPN tunnels, and SSL-VPN for secure remote office connectivity</li>
+            <li>Deployed and managed Proxmox VE virtual machines; handled OS installations and provided L1/L2 end-user support</li>
+          </ul>
+        </div>
+        <div class="epanel" id="p2">
+          <div class="ep-role">Service Engineer</div>
+          <div class="ep-co">Switching AVO – Vijayawada</div>
+          <div class="ep-date">Dec 2018 – Jan 2020</div>
+          <ul class="ep-list">
+            <li>Installed, tested, and maintained customer equipment across multiple client sites in the Vijayawada region</li>
+            <li>Diagnosed and resolved hardware and machinery issues independently, minimizing client downtime</li>
+            <li>Commissioned and configured new systems based on client-specific requirements</li>
+            <li>Provided on-site and remote technical troubleshooting with high client satisfaction scores</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-tag rv">Lab Work</div>
+    <h2 class="sec-h rv">Home Lab & Projects</h2>
+    <p class="sec-sub rv">Hands-on labs built to simulate enterprise environments and validate security configurations beyond the day job.</p>
+    <div class="proj-grid">
+      <div class="pcard rv">
+        <div class="pcard-glow" style="background:rgba(0,255,224,.12);top:-50px;right:-50px;"></div>
+        <div class="pcard-num">01</div>
+        <h3>Microsoft Entra ID & Intune Lab</h3>
+        <p>Simulated a full enterprise IAM environment — created department-based users and security groups, implemented scoped RBAC, applied Windows 11 security baselines, and validated policy assignment with device compliance testing. Tested admin exclusion flows to ensure privileged access without policy conflicts.</p>
+        <div><span class="ptag">Entra ID</span><span class="ptag">Intune</span><span class="ptag">Security Baselines</span><span class="ptag">RBAC</span><span class="ptag">Compliance Policies</span><span class="ptag">Admin Exclusions</span></div>
+      </div>
+      <div class="pcard rv d1">
+        <div class="pcard-glow" style="background:rgba(167,139,250,.12);top:-50px;right:-50px;"></div>
+        <div class="pcard-num">02</div>
+        <h3>Secure Home Lab Infrastructure</h3>
+        <p>Designed a VLAN-segmented network with Sophos Firewall for routing and traffic inspection. Built Proxmox VE hosting multiple Ubuntu VMs. Deployed Zabbix + Grafana monitoring via Docker — tracking physical hosts, VMs, and network interfaces with real-time dashboards. Secured external access via Cloudflare Tunnel (Zero Trust).</p>
+        <div><span class="ptag">Proxmox</span><span class="ptag">Ubuntu VMs</span><span class="ptag">Sophos</span><span class="ptag">Zabbix</span><span class="ptag">Grafana</span><span class="ptag">Docker</span><span class="ptag">Cloudflare</span><span class="ptag">VLAN</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="wrap">
+    <div class="sec-tag rv">Background</div>
+    <h2 class="sec-h rv">Education & Certifications</h2>
+    <div class="edu-grid">
+      <div class="rv">
+        <div style="font-family:var(--mono);font-size:.63rem;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:1.25rem;">Academic</div>
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          <div class="edu-card"><div class="edu-badge">B.TECH</div><div class="edu-degree">Electrical & Electronics Engineering</div><div class="edu-inst">JNTUK – Lingayas Institute of Management and Technology</div></div>
+          <div class="edu-card"><div class="edu-badge">DIPLOMA</div><div class="edu-degree">Electrical & Electronics Engineering</div><div class="edu-inst">Dhanekula Institute of Engineering & Technology, Vijayawada</div></div>
+          <div class="edu-card"><div class="edu-badge">SSC</div><div class="edu-degree">Secondary School Certificate</div><div class="edu-inst">Ashoka EM High School, Vijayawada</div></div>
+        </div>
+      </div>
+      <div class="rv d1">
+        <div style="font-family:var(--mono);font-size:.63rem;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:1.25rem;">Certifications</div>
+        <div class="cert2"><span class="cdot"></span>Siemens PLC Programming</div>
+        <div class="cert2"><span class="cdot"></span>Siemens Home Automation</div>
+        <div class="cert2"><span class="cdot"></span>Embedded Systems</div>
+        <div class="cert2"><span class="cdot"></span>AutoCAD & E-CAD</div>
+        <div class="cert2"><span class="cdot"></span>APSPDCL Internship</div>
+        <div style="margin-top:2rem;font-family:var(--mono);font-size:.63rem;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:1.1rem;">Languages</div>
+        <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
+          <span style="padding:.5rem 1.1rem;border:1px solid var(--faint);border-radius:4px;font-family:var(--mono);font-size:.68rem;color:var(--text);">Telugu — Native</span>
+          <span style="padding:.5rem 1.1rem;border:1px solid var(--faint);border-radius:4px;font-family:var(--mono);font-size:.68rem;color:var(--text);">English — Professional</span>
+          <span style="padding:.5rem 1.1rem;border:1px solid var(--faint);border-radius:4px;font-family:var(--mono);font-size:.68rem;color:var(--text);">Hindi — Conversational</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap" style="text-align:center;">
+    <div class="sec-tag rv" style="justify-content:center;">Contact</div>
+    <h2 class="sec-h rv">Let's Connect</h2>
+    <p class="sec-sub rv" style="margin:0 auto 3rem;text-align:center;">Open to new roles, freelance IT projects, or just a solid tech conversation. Based in Hyderabad — available remotely worldwide.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+      <a class="cc rv" href="mailto:srinivasrock13@gmail.com"><div class="cc-icon">✉️</div><div class="cc-lbl">Email</div><div class="cc-val">srinivasrock13@gmail.com</div></a>
+      <a class="cc rv d1" href="tel:+917995548013"><div class="cc-icon">📱</div><div class="cc-lbl">Mobile</div><div class="cc-val">+91 7995548013</div></a>
+      <a class="cc rv d2" href="https://linkedin.com/in/nimmaluru-nagasrinivas-445224150" target="_blank"><div class="cc-icon">💼</div><div class="cc-lbl">LinkedIn</div><div class="cc-val">nimmaluru-nagasrinivas</div></a>
+      <a class="cc rv d3" href="#"><div class="cc-icon">📍</div><div class="cc-lbl">Location</div><div class="cc-val">Hyderabad, India</div></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft">© 2025 Naga Srinivas Nimmaluru <span style="color:var(--c1)">·</span> IT Support Engineer</div>
+  <div class="ft">Hyderabad, India <span style="color:var(--c1)">·</span> Open to opportunities</div>
+</footer>
+
+<script>
+/* PARTICLE CANVAS */
+const C=document.getElementById('bg'),X=C.getContext('2d');
+function resize(){C.width=window.innerWidth;C.height=window.innerHeight;}
+resize();window.addEventListener('resize',resize);
+let pts=[];
+for(let i=0;i<90;i++)pts.push({x:Math.random()*C.width,y:Math.random()*C.height,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.2+.3,a:Math.random()*.4+.1});
+let mx=-999,my=-999;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function frame(){
+  X.clearRect(0,0,C.width,C.height);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>C.width)p.vx*=-1;
+    if(p.y<0||p.y>C.height)p.vy*=-1;
+    X.beginPath();X.arc(p.x,p.y,p.r,0,6.28);
+    X.fillStyle=`rgba(0,255,224,${p.a})`;X.fill();
+  });
+  pts.forEach((a,i)=>{
+    pts.slice(i+1).forEach(b=>{
+      const dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<110){X.beginPath();X.moveTo(a.x,a.y);X.lineTo(b.x,b.y);X.strokeStyle=`rgba(0,255,224,${.05*(1-d/110)})`;X.lineWidth=.5;X.stroke();}
+    });
+    const dx2=a.x-mx,dy2=a.y-my,dm=Math.sqrt(dx2*dx2+dy2*dy2);
+    if(dm<140){X.beginPath();X.moveTo(a.x,a.y);X.lineTo(mx,my);X.strokeStyle=`rgba(0,255,224,${.15*(1-dm/140)})`;X.lineWidth=.6;X.stroke();}
+  });
+  requestAnimationFrame(frame);
+})();
+
+/* CUSTOM CURSOR */
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+let tx=0,ty=0,lx=0,ly=0;
+document.addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;cur.style.left=tx+'px';cur.style.top=ty+'px';});
+(function moveCur2(){lx+=(tx-lx)*.13;ly+=(ty-ly)*.13;cur2.style.left=lx+'px';cur2.style.top=ly+'px';requestAnimationFrame(moveCur2);})();
+document.querySelectorAll('a,button,.sk-card,.pcard,.tshow,.tool-chip,.etab,.edu-card,.cert2,.cc').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='14px';cur.style.height='14px';cur2.style.width='50px';cur2.style.height='50px';cur2.style.borderColor='rgba(0,255,224,.6)';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';cur2.style.width='36px';cur2.style.height='36px';cur2.style.borderColor='rgba(0,255,224,.35)';});
+});
+
+/* SCROLL REVEAL */
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+/* COUNTER ANIMATION */
+document.querySelectorAll('[data-target]').forEach(el=>{
+  const cObs=new IntersectionObserver(es=>{
+    if(es[0].isIntersecting){
+      const t=+el.dataset.target;let s=0;
+      const iv=setInterval(()=>{s++;el.textContent=s+'+';if(s>=t){el.textContent=t+'+';clearInterval(iv);}},100);
+      cObs.disconnect();
+    }
+  },{threshold:.5});
+  cObs.observe(el);
+});
+
+/* EXP TABS */
+document.querySelectorAll('.etab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.etab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.epanel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.panel).classList.add('active');
+  });
+});
+
+/* PROJECT GLOW FOLLOW */
+document.querySelectorAll('.pcard').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect(),g=card.querySelector('.pcard-glow');
+    if(g){g.style.left=(e.clientX-r.left-100)+'px';g.style.top=(e.clientY-r.top-100)+'px';}
+  });
+});
+
+/* ACTIVE NAV */
+const secs=document.querySelectorAll('section[id]');
+const nls=document.querySelectorAll('.navl a:not(.nav-btn)');
+window.addEventListener('scroll',()=>{
+  let cur2nav='';
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-220)cur2nav=s.id;});
+  nls.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+cur2nav?'var(--c1)':'';});
+},{passive:true});
+</script>
+</body>
+</html>
